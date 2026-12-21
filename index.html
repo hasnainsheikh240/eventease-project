@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover and book unforgettable events with EventEase.">
+  <title>EventEase — Discover. Book. Experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top ee-nav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#"><span class="brand-mark"><i class="bi bi-stars"></i></span> Event<span>Ease</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="#discover">Discover</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 nav-actions">
+          <button class="btn btn-link text-white text-decoration-none position-relative p-1" id="openBookings" aria-label="My bookings"><i class="bi bi-ticket-perforated fs-5"></i><span class="booking-dot" id="bookingDot"></span></button>
+          <a class="btn btn-light rounded-pill px-4 fw-bold" href="#discover">Explore events <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="discover">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <div class="eyebrow"><span></span> YOUR NEXT GREAT EXPERIENCE STARTS HERE</div>
+      <h1>Make moments.<br><em>Make memories.</em></h1>
+      <p class="hero-copy">From live music to inspiring conferences, find the experiences worth showing up for.</p>
+      <div class="search-panel row g-2 align-items-center">
+        <div class="col-lg-5"><label class="search-label" for="searchInput">What are you looking for?</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input id="searchInput" class="form-control" placeholder="Artist, event or keyword..."></div></div>
+        <div class="col-lg-4"><label class="search-label" for="locationInput">Where?</label><div class="input-group"><span class="input-group-text"><i class="bi bi-geo-alt"></i></span><input id="locationInput" class="form-control" placeholder="City or country"></div></div>
+        <div class="col-lg-3 d-grid"><button class="btn btn-primary search-btn" id="searchBtn">Find events <i class="bi bi-arrow-right ms-2"></i></button></div>
+      </div>
+      <div class="hero-foot"><span><i class="bi bi-shield-check me-2"></i>Secure checkout</span><span><i class="bi bi-globe2 me-2"></i>Events worldwide</span><span><i class="bi bi-lightning-charge me-2"></i>Instant confirmation</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div class="section-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div><div class="section-kicker">FIND YOUR VIBE</div><h2>Explore by <em>category</em></h2></div>
+          <p class="section-sub">Whatever you're into, there's a place for you.</p>
+        </div>
+        <div class="category-grid">
+          <button class="category-card active" data-category="All"><span class="cat-icon"><i class="bi bi-grid"></i></span><span>All events</span></button>
+          <button class="category-card" data-category="Music"><span class="cat-icon"><i class="bi bi-music-note-beamed"></i></span><span>Music</span></button>
+          <button class="category-card" data-category="Business"><span class="cat-icon"><i class="bi bi-briefcase"></i></span><span>Business</span></button>
+          <button class="category-card" data-category="Arts"><span class="cat-icon"><i class="bi bi-palette"></i></span><span>Arts & culture</span></button>
+          <button class="category-card" data-category="Food"><span class="cat-icon"><i class="bi bi-cup-hot"></i></span><span>Food & drink</span></button>
+          <button class="category-card" data-category="Sports"><span class="cat-icon"><i class="bi bi-trophy"></i></span><span>Sports</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-section section-pad pt-0">
+      <div class="container">
+        <div class="section-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div><div class="section-kicker">CURATED FOR YOU</div><h2>Events worth <em>experiencing</em></h2></div>
+          <div class="d-flex align-items-center gap-2"><span class="small muted">Sort by</span><select id="sortSelect" class="form-select sort-select"><option value="featured">Featured</option><option value="date">Soonest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></div>
+        </div>
+        <div class="filter-row"><span class="results-count" id="resultsCount">Showing events</span><button class="filter-chip active" data-filter="All">All</button><button class="filter-chip" data-filter="Online">Online</button><button class="filter-chip" data-filter="In person">In person</button></div>
+        <div class="row g-4" id="eventGrid"></div>
+        <div class="empty-state d-none" id="emptyState"><i class="bi bi-calendar2-x"></i><h4>No events found</h4><p>Try another keyword, location or category.</p><button class="btn btn-outline-dark rounded-pill" id="clearFilters">Clear filters</button></div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="how">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6"><div class="section-kicker text-white-50">THE EVENTEASE DIFFERENCE</div><h2>Less planning.<br><em>More living.</em></h2><p>Discover experiences, reserve your spot and keep every ticket in one simple place.</p><a href="#discover" class="btn btn-light rounded-pill px-4">Find your next event <i class="bi bi-arrow-up-right ms-2"></i></a></div>
+          <div class="col-lg-6"><div class="benefit-list"><div class="benefit"><span><i class="bi bi-globe"></i></span><div><h5>Worldwide discovery</h5><p>Explore experiences across cities and countries.</p></div></div><div class="benefit"><span><i class="bi bi-credit-card-2-front"></i></span><div><h5>Flexible checkout</h5><p>Choose card payment or PayPal at checkout.</p></div></div><div class="benefit"><span><i class="bi bi-ticket-detailed"></i></span><div><h5>Your tickets, together</h5><p>See your demo bookings in one convenient place.</p></div></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><a class="navbar-brand brand" href="#"><span class="brand-mark"><i class="bi bi-stars"></i></span> Event<span>Ease</span></a><span>Discover. Book. Experience.</span><span>© <span id="year"></span> EventEase. Demo frontend.</span></div></footer>
+
+  <!-- Event details modal -->
+  <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content ee-modal"><div class="modal-header border-0"><h5 class="modal-title">Event details</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body pt-0" id="eventModalBody"></div></div></div></div>
+  <!-- Checkout modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content ee-modal"><div class="modal-header border-0"><div><div class="section-kicker">SECURE CHECKOUT</div><h4 class="modal-title">Complete your booking</h4></div><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body pt-1"><div id="checkoutSummary" class="checkout-summary mb-4"></div><form id="checkoutForm"><div class="mb-3"><label class="form-label">Full name</label><input class="form-control" id="customerName" required placeholder="Your full name"></div><div class="mb-3"><label class="form-label">Email address</label><input type="email" class="form-control" id="customerEmail" required placeholder="you@example.com"></div><label class="form-label mb-2">Payment method</label><div class="payment-options"><label class="payment-option"><input type="radio" name="payment" value="Card" checked><span><i class="bi bi-credit-card"></i> Credit / Debit card</span></label><label class="payment-option"><input type="radio" name="payment" value="PayPal"><span><i class="bi bi-paypal"></i> PayPal</span></label></div><div id="cardFields" class="mt-3"><div class="mb-3"><label class="form-label">Card number (demo)</label><input class="form-control" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></div><div class="row g-2"><div class="col-6"><label class="form-label">Expiry</label><input class="form-control" placeholder="MM/YY"></div><div class="col-6"><label class="form-label">CVV</label><input class="form-control" maxlength="4" placeholder="123"></div></div></div><div id="paypalNote" class="paypal-note d-none mt-3"><i class="bi bi-info-circle me-2"></i>PayPal selected. This demo will simulate the checkout; no external payment is made.</div><button class="btn btn-primary w-100 checkout-submit mt-4" type="submit">Confirm demo booking <i class="bi bi-arrow-right ms-2"></i></button><p class="tiny-note text-center mt-3 mb-0">Demo only — do not enter real payment details.</p></form></div></div></div></div>
+  <!-- Bookings modal -->
+  <div class="modal fade" id="bookingsModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content ee-modal"><div class="modal-header border-0"><div><div class="section-kicker">YOUR ACCOUNT</div><h4 class="modal-title">My bookings</h4></div><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body pt-1" id="bookingsBody"></div></div></div></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="liveToast" class="toast text-bg-dark border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastMessage">Done</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
